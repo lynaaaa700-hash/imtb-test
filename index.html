@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HI MOUMI</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at top, #54236b, #17091f 55%, #050207);
+
+  font-family: Arial, sans-serif;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+.game {
+  width: 100%;
+  max-width: 600px;
+  min-height: 620px;
+
+  padding: 35px 25px;
+
+  background: #140b1b;
+
+  border: 1px solid #704084;
+  border-radius: 30px;
+
+  text-align: center;
+
+  box-shadow:
+    0 0 50px rgba(180,70,255,.35);
+
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* START */
+
+.bat {
+  font-size: 70px;
+
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+}
+
+h1 {
+  font-size: 45px;
+
+  margin: 10px;
+
+  text-shadow:
+    0 0 20px #bd5cff;
+}
+
+h2 {
+  letter-spacing: 5px;
+}
+
+p {
+  color: #c9b6d0;
+  line-height: 1.6;
+}
+
+
+/* BUTTON */
+
+.start,
+.restart {
+
+  width: 100%;
+
+  padding: 18px;
+
+  margin-top: 20px;
+
+  border: none;
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7025a5,
+      #c04bea
+    );
+
+  color: white;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.start:hover,
+.restart:hover {
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 0 30px #b64eea;
+}
+
+
+/* TOP */
+
+.top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #bca7c5;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+}
+
+
+/* PROGRESS */
+
+.progress {
+
+  height: 7px;
+
+  background: #29152f;
+
+  margin: 20px 0 35px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+#progress {
+
+  width: 0%;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7b2caf,
+      #df91ff
+    );
+
+  transition: .4s;
+}
+
+
+/* QUESTION */
+
+.questionBox {
+
+  padding: 30px 15px;
+
+  background: #21112b;
+
+  border-radius: 20px;
+
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.label {
+
+  color: #bd72e5;
+
+  font-size: 11px;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 15px;
+}
+
+.question {
+
+  font-size: 24px;
+
+  font-weight: bold;
+}
+
+
+/* ANSWERS */
+
+.answers {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 35px;
+}
+
+.answer {
+
+  flex: 1;
+
+  min-height: 110px;
+
+  border-radius: 20px;
+
+  border: 1px solid #77458b;
+
+  background:
+    linear-gradient(
+      145deg,
+      #21102d,
+      #40184f
+    );
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+
+/* FLOATING ANSWERS */
+
+#option1 {
+
+  animation:
+    float1 2.5s infinite ease-in-out;
+}
+
+#option2 {
+
+  animation:
+    float2 2.8s infinite ease-in-out;
+}
+
+@keyframes float1 {
+
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+}
+
+@keyframes float2 {
+
+  0%,100% {
+    transform: translateY(-5px);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+
+}
+
+.answer:hover {
+
+  transform: scale(1.05);
+
+  border-color: #e1a2ff;
+
+  box-shadow:
+    0 0 30px rgba(190,80,255,.6);
+}
+
+.answer:active {
+
+  transform: scale(.92);
+
+}
+
+.vs {
+
+  color: #95709f;
+
+  font-weight: bold;
+}
+
+
+/* RESULT */
+
+.trophy {
+
+  font-size: 70px;
+
+  animation:
+    float 1.5s infinite alternate;
+}
+
+.complete {
+
+  color: #bd72e5;
+
+  font-size: 11px;
+
+  letter-spacing: 4px;
+}
+
+.mbti {
+
+  font-size: 65px;
+
+  font-weight: bold;
+
+  letter-spacing: 7px;
+
+  color: #dfa5ff;
+
+  margin: 15px;
+
+  text-shadow:
+    0 0 20px #b855ff;
+}
+
+.type {
+
+  font-size: 22px;
+
+  font-weight: bold;
+}
+
+.description {
+
+  color: #c7b3ce;
+}
+
+.scores {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin: 25px 0;
+}
+
+.score {
+
+  padding: 12px;
+
+  background: #21132a;
+
+  border-radius: 12px;
+}
+
+.small {
+
+  color: #917d99;
+
+  font-size: 11px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+  .game {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  .question {
+    font-size: 20px;
+  }
+
+  .answer {
+    min-height: 95px;
+    font-size: 13px;
+  }
+
+  .mbti {
+    font-size: 55px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="game">
+
+
+<!-- START SCREEN -->
+
+<div id="start">
+
+  <div class="bat">🦇</div>
+
+  <h1>HI MOUMI</h1>
+
+  <h2>THIS OR THAT</h2>
+
+  <p>MBTI EDITION</p>
+
+  <p>
+    20 questions.<br>
+    Choose what feels more like you.
+  </p>
+
+  <button
+    class="start"
+    onclick="startGame()">
+
+    ▶ START GAME
+
+  </button>
+
+</div>
+
+
+<!-- GAME SCREEN -->
+
+<div id="game" class="hidden">
+
+  <div class="top">
+
+    <span id="number"></span>
+
+    <span>🦇</span>
+
+  </div>
+
+
+  <div class="progress">
+
+    <div id="progress"></div>
+
+  </div>
+
+
+  <div class="questionBox">
+
+    <div class="label">
+      ⚡ THIS OR THAT ⚡
+    </div>
+
+    <div
+      id="question"
+      class="question">
+    </div>
+
+  </div>
+
+
+  <div class="answers">
+
+    <button
+      id="option1"
+      class="answer"
+      onclick="answer(1)">
+    </button>
+
+    <div class="vs">
+      VS
+    </div>
+
+    <button
+      id="option2"
+      class="answer"
+      onclick="answer(2)">
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- RESULT SCREEN -->
+
+<div id="result" class="hidden">
+
+  <div class="trophy">
+    🏆
+  </div>
+
+  <div class="complete">
+    TEST COMPLETE
+  </div>
+
+  <p>YOUR MBTI</p>
+
+  <div
+    id="mbti"
+    class="mbti">
+  </div>
+
+  <div
+    id="type"
+    class="type">
+  </div>
+
+  <p
+    id="description"
+    class="description">
+  </p>
+
+  <div
+    id="scores"
+    class="scores">
+  </div>
+
+  <button
+    class="restart"
+    onclick="restartGame()">
+
+    🔄 PLAY AGAIN
+
+  </button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+const questions = [
+
+  ["Forgive or forget?",
+  "Forgive",
+  "Forget",
+  "E",
+  "I"],
+
+  ["Perfect evening?",
+  "Going out",
+  "Staying in",
+  "E",
+  "I"],
+
+  ["Kisses or hugs?",
+  "Kisses",
+  "Hugs",
+  "E",
+  "I"],
+
+  ["Choose a date:",
+  "Food + movie",
+  "Random adventure",
+  "S",
+  "N"],
+
+  ["You trust more:",
+  "What you see",
+  "Your intuition",
+  "S",
+  "N"],
+
+  ["Stay and fix things or leave and start over?",
+  "Stay and fix things",
+  "Leave and start over",
+  "S",
+  "N"],
+
+  ["During an argument:",
+  "I use logic",
+  "I use feelings",
+  "T",
+  "F"],
+
+  ["Someone says 'I'm fine':",
+  "Okay, they're fine",
+  "They're NOT fine",
+  "T",
+  "F"],
+
+  ["What's worse?",
+  "Being ignored",
+  "Being misunderstood",
+  "T",
+  "F"],
+
+  ["A painful truth or a comforting lie?",
+  "A painful truth",
+  "A comforting lie",
+  "J",
+  "P"],
+
+  ["Come here or I'm coming to you?",
+  "Come here",
+  "I'm coming to you",
+  "J",
+  "P"],
+
+  ["Last-minute plans?",
+  "Absolutely not",
+  "Let's go",
+  "J",
+  "P"],
+
+  ["Second chances or no looking back?",
+  "Second chances",
+  "No looking back",
+  "E",
+  "I"],
+
+  ["Stay friends or become strangers?",
+  "Stay friends",
+  "Become strangers",
+  "E",
+  "I"],
+
+  ["Rich or hot?",
+  "Rich",
+  "Hot",
+  "T",
+  "F"],
+
+  ["Patient or impatient?",
+  "Patient",
+  "Impatient",
+  "T",
+  "F"],
+
+  ["Ideal date?",
+  "Dinner together",
+  "Late-night drive",
+  "S",
+  "N"],
+
+  ["More important?",
+  "Loyalty",
+  "Chemistry",
+  "T",
+  "F"],
+
+  ["Overthinker or impulsive?",
+  "Overthinker",
+  "Impulsive",
+  "F",
+  "P"],
+
+  ["When you like someone:",
+  "I make it obvious",
+  "I act normal",
+  "E",
+  "I"]
+
+];
+
+
+/* =========================
+   PERSONALITIES
+========================= */
+
+const personalities = {
+
+  ISTJ: [
+    "THE INSPECTOR",
+    "Practical, responsible and organized."
+  ],
+
+  ISFJ: [
+    "THE PROTECTOR",
+    "Loyal, caring and dependable."
+  ],
+
+  INFJ: [
+    "THE ADVOCATE",
+    "Thoughtful, intuitive and idealistic."
+  ],
+
+  INTJ: [
+    "THE ARCHITECT",
+    "Strategic, independent and analytical."
+  ],
+
+  ISTP: [
+    "THE VIRTUOSO",
+    "Independent, practical and adaptable."
+  ],
+
+  ISFP: [
+    "THE ADVENTURER",
+    "Creative, relaxed and sensitive."
+  ],
+
+  INFP: [
+    "THE MEDIATOR",
+    "Imaginative, thoughtful and idealistic."
+  ],
+
+  INTP: [
+    "THE THINKER",
+    "Curious, analytical and independent."
+  ],
+
+  ESTP: [
+    "THE ENTREPRENEUR",
+    "Energetic, bold and spontaneous."
+  ],
+
+  ESFP: [
+    "THE ENTERTAINER",
+    "Fun, social and energetic."
+  ],
+
+  ENFP: [
+    "THE CAMPAIGNER",
+    "Enthusiastic, creative and curious."
+  ],
+
+  ENTP: [
+    "THE DEBATER",
+    "Clever, curious and unpredictable."
+  ],
+
+  ESTJ: [
+    "THE EXECUTIVE",
+    "Organized, direct and confident."
+  ],
+
+  ESFJ: [
+    "THE CONSUL",
+    "Friendly, social and supportive."
+  ],
+
+  ENFJ: [
+    "THE PROTAGONIST",
+    "Charismatic, caring and inspiring."
+  ],
+
+  ENTJ: [
+    "THE COMMANDER",
+    "Confident, strategic and ambitious."
+  ]
+
+};
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+let currentQuestion = 0;
+
+let scores = {
+
+  E: 0,
+  I: 0,
+
+  S: 0,
+  N: 0,
+
+  T: 0,
+  F: 0,
+
+  J: 0,
+  P: 0
+
+};
+
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame() {
+
+  currentQuestion = 0;
+
+  scores = {
+
+    E: 0,
+    I: 0,
+
+    S: 0,
+    N: 0,
+
+    T: 0,
+    F: 0,
+
+    J: 0,
+    P: 0
+
+  };
+
+
+  document
+    .getElementById("start")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("result")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("game")
+    .classList
+    .remove("hidden");
+
+
+  showQuestion();
+
+}
+
+
+/* =========================
+   SHOW QUESTION
+========================= */
+
+function showQuestion() {
+
+  const q =
+    questions[currentQuestion];
+
+
+  document
+    .getElementById("number")
+    .textContent =
+
+    "QUESTION " +
+    (currentQuestion + 1) +
+    " / " +
+    questions.length;
+
+
+  document
+    .getElementById("question")
+    .textContent =
+    q[0];
+
+
+  document
+    .getElementById("option1")
+    .textContent =
+    q[1];
+
+
+  document
+    .getElementById("option2")
+    .textContent =
+    q[2];
+
+
+  const percentage =
+
+    (currentQuestion /
+    questions.length) * 100;
+
+
+  document
+    .getElementById("progress")
+    .style.width =
+
+    percentage + "%";
+
+
+  /* Restart question animation */
+
+  const box =
+    document.querySelector(
+      ".questionBox"
+    );
+
+  box.style.animation = "none";
+
+  void box.offsetWidth;
+
+  box.style.animation =
+    "appear .4s ease";
+
+}
+
+
+/* =========================
+   ANSWER
+========================= */
+
+function answer(choice) {
+
+  const q =
+    questions[currentQuestion];
+
+
+  let letter;
+
+
+  if (choice === 1) {
+
+    letter = q[3];
+
+  } else {
+
+    letter = q[4];
+
+  }
+
+
+  scores[letter]++;
+
+
+  currentQuestion++;
+
+
+  if (
+    currentQuestion <
+    questions.length
+  ) {
+
+    showQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+function showResult() {
+
+  document
+    .getElementById("game")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("result")
+    .classList
+    .remove("hidden");
+
+
+  const first =
+
+    scores.E > scores.I
+      ? "E"
+      : "I";
+
+
+  const second =
+
+    scores.S > scores.N
+      ? "S"
+      : "N";
+
+
+  const third =
+
+    scores.T > scores.F
+      ? "T"
+      : "F";
+
+
+  const fourth =
+
+    scores.J > scores.P
+      ? "J"
+      : "P";
+
+
+  const mbti =
+
+    first +
+    second +
+    third +
+    fourth;
+
+
+  document
+    .getElementById("mbti")
+    .textContent =
+    mbti;
+
+
+  document
+    .getElementById("type")
+    .textContent =
+
+    personalities[mbti][0];
+
+
+  document
+    .getElementById("description")
+    .textContent =
+
+    personalities[mbti][1];
+
+
+  document
+    .getElementById("scores")
+    .innerHTML =
+
+    "<div class='score'>" +
+
+    "E: " + scores.E +
+    " &nbsp; I: " + scores.I +
+
+    "<br>" +
+
+    "<span class='small'>Energy</span>" +
+
+    "</div>" +
+
+
+    "<div class='score'>" +
+
+    "S: " + scores.S +
+    " &nbsp; N: " + scores.N +
+
+    "<br>" +
+
+    "<span class='small'>Information</span>" +
+
+    "</div>" +
+
+
+    "<div class='score'>" +
+
+    "T: " + scores.T +
+    " &nbsp; F: " + scores.F +
+
+    "<br>" +
+
+    "<span class='small'>Decision</span>" +
+
+    "</div>" +
+
+
+    "<div class='score'>" +
+
+    "J: " + scores.J +
+    " &nbsp; P: " + scores.P +
+
+    "<br>" +
+
+    "<span class='small'>Lifestyle</span>" +
+
+    "</div>";
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartGame() {
+
+  document
+    .getElementById("result")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("start")
+    .classList
+    .remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
